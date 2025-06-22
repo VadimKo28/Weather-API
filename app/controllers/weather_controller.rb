@@ -4,4 +4,10 @@ class WeatherController < ApplicationController
 
     render json: weather
   end
+
+  def weather_historical
+    weather = Weather::GetHistoricalCurrent.call
+
+    render json: weather
+  end
 end
