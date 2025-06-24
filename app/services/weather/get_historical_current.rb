@@ -1,8 +1,13 @@
+# frozen_string_literal: true
+
 module Weather
   class GetHistoricalCurrent < BaseRequest
+    CACHE_KEY = "historical_current:weather"
 
     def call 
-      prepare_data(super)
+      Rails.cache.fetch(CACHE_KEY, expires_in: 30.minutes) do
+        prepare_data(super)
+      end  
     end
 
     private 

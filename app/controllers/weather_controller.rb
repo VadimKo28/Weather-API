@@ -1,13 +1,19 @@
+# frozen_string_literal: true
+
 class WeatherController < ApplicationController
   def weather_current
-    weather = Weather::GetCurrent.call
+    Weather::GetCurrent.call
 
-    render json: weather
+    key = "current:weather"
+
+    render json: cached_data(key)
   end
 
   def weather_historical
-    weather = Weather::GetHistoricalCurrent.call
+    Weather::GetHistoricalCurrent.call
 
-    render json: weather
+    key = "historical_current:weather"
+    
+    render json: cached_data(key)    
   end
 end

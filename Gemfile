@@ -7,6 +7,7 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "bootsnap", require: false
 gem 'rest-client', '~> 2.1'
 gem 'oj'
+gem 'redis'
 
 group :development, :test do
   gem 'dotenv'
