@@ -1,0 +1,2 @@
+class ResponseObject < ApplicationRecord
+end

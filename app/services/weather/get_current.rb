@@ -10,7 +10,7 @@ module Weather
       if success?
         Success(response.body)
       else 
-        Failure(response.body)
+        Failure({ body: response.body, error_code: response.code })
       end  
     end
 

@@ -4,15 +4,23 @@ module Weather
   class BaseRequest < ApplicationService
     attr_accessor :response
 
-    # CACHE_KEY = "cache:#{self.class.name}"
-
     def initialize 
       @response = nil
     end
 
     def call
       begin 
-        @response = RestClient.get(uri, { params: headers })
+        cache_key = "#{self.class.name}:cached"
+
+        @response = Rails.cache.fetch(cache_key, expires_in: 30.minutes) do 
+          response_object = RestClient.get(uri, { params: headers })
+
+          ResponseObject.create!(
+            resourse_name: self.class.name,
+            body: response_object.body,
+            code: response_object.code
+          )
+        end
       rescue RestClient::ExceptionWithResponse => e
         @response = e.response
       end
@@ -21,7 +29,7 @@ module Weather
     private
 
     def success?
-      response.code == 200
+      response.code == "200"
     end
 
     def uri

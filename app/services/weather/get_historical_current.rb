@@ -2,10 +2,10 @@
 
 module Weather
   class GetHistoricalCurrent < BaseRequest
-      include Dry::Monads[:result]
+    include Dry::Monads[:result]
 
     def call 
-      response = super 
+      response = super
 
       if success?
         Success(prepare_data(response.body))
