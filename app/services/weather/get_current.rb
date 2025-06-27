@@ -2,11 +2,15 @@
 
 module Weather
   class GetCurrent < BaseRequest
-    CACHE_KEY = "current:weather"
+    include Dry::Monads[:result]
 
-    def call
-      Rails.cache.fetch(CACHE_KEY, expires_in: 30.minutes) do
-        request = super; request.body
+    def call 
+      response = super 
+
+      if success?
+        Success(response.body)
+      else 
+        Failure(response.body)
       end  
     end
 

@@ -2,11 +2,15 @@
 
 module Weather
   class GetHistoricalCurrent < BaseRequest
-    CACHE_KEY = "historical_current:weather"
+      include Dry::Monads[:result]
 
     def call 
-      Rails.cache.fetch(CACHE_KEY, expires_in: 30.minutes) do
-        prepare_data(super)
+      response = super 
+
+      if success?
+        Success(prepare_data(response.body))
+      else 
+        Failure({ body: response.body, error_code: response.code } )
       end  
     end
 
@@ -25,7 +29,7 @@ module Weather
         {
           time: el["LocalObservationDateTime"],
           weather: el["WeatherText"],
-          temperature: el.dig("Temperature", "Metric","Value")
+          temperature: el.dig("Temperature", "Metric", "Value")
         }
       end
     end

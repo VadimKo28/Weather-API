@@ -1,19 +1,24 @@
 # frozen_string_literal: true
 
 class WeatherController < ApplicationController
+
   def weather_current
-    Weather::GetCurrent.call
-
-    key = "current:weather"
-
-    render json: cached_data(key)
+    result = Weather::GetCurrent.call
+     
+    if result.success?
+      render json: result.value!, status: :ok
+    else 
+      render_with_error(result.failure)
+    end
   end
 
   def weather_historical
-    Weather::GetHistoricalCurrent.call
-
-    key = "historical_current:weather"
+    result = Weather::GetHistoricalCurrent.call
     
-    render json: cached_data(key)    
+    if result.success?
+      render json: result.value!, status: :ok
+    else 
+      render_with_error(result.failure)
+    end
   end
 end

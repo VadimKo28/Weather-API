@@ -6,10 +6,14 @@ gem "puma", ">= 5.0"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "bootsnap", require: false
 gem 'rest-client', '~> 2.1'
-gem 'oj'
 gem 'redis'
 
+group :development do 
+  gem 'oj'
+end
+
 group :development, :test do
+  gem 'dry-monads', '~> 1.9'
   gem 'dotenv'
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem "brakeman", require: false
