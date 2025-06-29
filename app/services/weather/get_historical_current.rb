@@ -7,13 +7,14 @@ module Weather
     def call 
       response = super
 
+      debugger
       if success?
         Success(prepare_data(response.body))
       else 
         Failure({ body: response.body, error_code: response.code } )
       end  
     end
-
+  
     private 
 
     def uri 

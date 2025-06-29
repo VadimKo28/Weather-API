@@ -1,0 +1,46 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: http://dataservice.accuweather.com/xxxxxxx?apikey=QFDkwbgDgNSb469I1vREO2VwpzVdbgAJ&details=false&language=ru
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept:
+      - "*/*"
+      User-Agent:
+      - rest-client/2.1.0 (linux x86_64) ruby/3.1.2p20
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Host:
+      - dataservice.accuweather.com
+  response:
+    status:
+      code: 404
+      message: Not Found
+    headers:
+      Date:
+      - Sat, 28 Jun 2025 14:02:55 GMT
+      Content-Type:
+      - application/json
+      Content-Length:
+      - '163'
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - frame-ancestors 'none'
+      X-Frame-Options:
+      - DENY
+      X-Xss-Protection:
+      - '1'
+      X-Content-Type-Options:
+      - nosniff
+      Strict-Transport-Security:
+      - max-age=86400
+    body:
+      encoding: UTF-8
+      string: '{"fault":{"faultstring":"Unable to identify proxy for host: default
+        and url: \/xxxxxxx","detail":{"errorcode":"messaging.adaptors.http.flow.ApplicationNotFound"}}}'
+  recorded_at: Sat, 28 Jun 2025 14:02:55 GMT
+recorded_with: VCR 6.3.1
