@@ -4,25 +4,24 @@ module Weather
   class GetHistoricalCurrent < BaseRequest
     include Dry::Monads[:result]
 
-    def call 
+    def call
       response = super
 
-      debugger
       if success?
         Success(prepare_data(response.body))
-      else 
-        Failure({ body: response.body, error_code: response.code } )
-      end  
+      else
+        Failure({ body: response.body, error_code: response.code })
+      end
     end
-  
-    private 
 
-    def uri 
+    private
+
+    def uri
       "http://dataservice.accuweather.com/currentconditions/v1/#{ENV.fetch('MSK_REGION_CODE')}/historical/24"
-    end  
+    end
 
     def headers
-      { apikey: ENV.fetch('API_KEY'), language: 'ru', details: 'false'}
+      { apikey: ENV.fetch("API_KEY"), language: "ru", details: "false" }
     end
 
     def prepare_data(data)

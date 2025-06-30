@@ -1,0 +1,95 @@
+---
+openapi: 3.0.1
+info:
+  title: API V1
+  version: v1
+paths:
+  "/weather/current":
+    get:
+      summary: get statistics about current weather
+      tags:
+      - Current weather
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  LocalObservationDateTime:
+                    type: string
+                    format: date-time
+                  WeatherText:
+                    type: string
+                  Temperature:
+                    type: object
+                    properties:
+                      Metric:
+                        type: object
+                        properties:
+                          Value:
+                            type: number
+                          Unit:
+                            type: string
+                          UnitType:
+                            type: integer
+                        required:
+                        - Value
+                        - Unit
+                        - UnitType
+                      Imperial:
+                        type: object
+                        properties:
+                          Value:
+                            type: number
+                          Unit:
+                            type: string
+                          UnitType:
+                            type: integer
+                        required:
+                        - Value
+                        - Unit
+                        - UnitType
+                    required:
+                    - Metric
+                    - Imperial
+                required:
+                - LocalObservationDateTime
+                - WeatherText
+                - Temperature
+        '404':
+          description: failure
+  "/weather/historical":
+    get:
+      summary: get statistics about historical weather
+      tags:
+      - Historical weather
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    time:
+                      type: string
+                      format: date-time
+                    weather:
+                      type: string
+                    temperature:
+                      type: number
+                  required:
+                  - time
+                  - weather
+                  - temperature
+        '404':
+          description: failure
+servers:
+- url: http://{defaultHost}
+  variables:
+    defaultHost:
+      default: 127.0.0.1:3001

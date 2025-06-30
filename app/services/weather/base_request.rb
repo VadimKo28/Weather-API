@@ -1,18 +1,18 @@
-require 'rest-client'
+require "rest-client"
 
 module Weather
   class BaseRequest < ApplicationService
     attr_accessor :response
 
-    def initialize 
+    def initialize
       @response = nil
     end
 
     def call
-      begin 
+      begin
         cache_key = "#{self.class.name}:cached"
 
-        @response = Rails.cache.fetch(cache_key, expires_in: 30.minutes) do 
+        @response = Rails.cache.fetch(cache_key, expires_in: 30.minutes) do
           response_object = RestClient.get(uri, { params: headers })
 
           ResponseObject.create!(
@@ -40,4 +40,4 @@ module Weather
       raise NotImplementedError
     end
   end
-end 
+end

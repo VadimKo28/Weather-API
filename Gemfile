@@ -5,26 +5,29 @@ gem "pg", "~> 1.1"
 gem "puma", ">= 5.0"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "bootsnap", require: false
-gem 'rest-client', '~> 2.1'
-gem 'redis'
+gem "rest-client", "~> 2.1"
+gem "redis"
+gem "rswag"
+gem "rswag-api"
+gem "rswag-ui"
 
-group :development do 
-  gem 'oj'
+group :development do
+  gem "oj"
 end
 
 group :development, :test do
-  gem 'dry-monads', '~> 1.9'
-  gem 'dotenv'
+  gem "dry-monads", "~> 1.9"
+  gem "dotenv"
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem "brakeman", require: false
   gem "rubocop-rails-omakase", require: false
-  gem 'rspec-rails'
+  gem "rubocop-rspec", require: false
+  gem "rspec-rails"
+  gem "rswag-specs"
 end
 
-group :test do 
+group :test do
   gem "vcr"
   gem "webmock"
-  gem 'climate_control'
+  gem "climate_control"
 end
-
-
