@@ -1,4 +1,4 @@
-require 'swagger_helper'
+require 'rails_helper'
 
 RSpec.describe 'WeatherController', type: :request do
   include Dry::Monads[:result]
@@ -70,21 +70,7 @@ RSpec.describe 'WeatherController', type: :request do
         end
 
         context 'when failure response' do
-          let(:failure_result) do
-            {
-              body:
-                "{\"fault\":{\"faultstring\": \"xxxx\"}}",
-              error_code: 404
-            }
-          end
-
-          response(404, 'failure') do
-            before do
-              allow(Weather::GetCurrent).to receive(:call).and_return(Failure(failure_result))
-            end
-
-            run_test!
-          end
+          it_behaves_like "weather_failure_response", Weather::GetCurrent
         end
       end
     end

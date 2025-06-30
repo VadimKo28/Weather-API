@@ -4,9 +4,9 @@ require 'rest-client'
 RSpec.describe Weather::GetHistoricalCurrent do
   include Dry::Monads[:result]
 
-  let(:service) { described_class.new }
-
   describe '#call' do
+    let(:service) { described_class.new }
+
     context 'when the request is successful' do
       let(:uri) { "http://dataservice.accuweather.com/currentconditions/v1/#{ENV.fetch('MSK_REGION_CODE')}/historical/24" }
       let(:headers) { { apikey: ENV.fetch('API_KEY'), language: 'ru', details: 'false' } }
@@ -19,10 +19,23 @@ RSpec.describe Weather::GetHistoricalCurrent do
         allow(service).to receive(:call).and_return(Success(success_response.body))
       end
 
-      it 'returns a Success result' do
+      it 'service returns a Success' do
         result = service.call
 
         expect(result.value!).to eq(success_response.body)
+      end
+
+      context "when call service" do
+        before do
+          allow(RestClient).to receive(:get).and_return(success_response)
+          allow(service).to receive(:call).and_call_original
+        end
+
+        it 'created ResponseObject in database' do
+          allow(service).to receive(:call).and_call_original
+
+          expect { service.call }.to change(ResponseObject, :count).by(1)
+        end
       end
     end
 
@@ -43,7 +56,7 @@ RSpec.describe Weather::GetHistoricalCurrent do
         allow(service).to receive(:call).and_return(Failure(failure_response.body))
       end
 
-      it 'returns a Failure result' do
+      it 'service return a Failure' do
         result = service.call
         expect(result).to eq(Failure(failure_response))
       end

@@ -14,6 +14,9 @@
 #
 # See https://rubydoc.info/gems/rspec-core/RSpec/Core/Configuration
 require "vcr"
+require 'swagger_helper'
+require 'oj'
+require 'support/shared_examples/weather_failure_response'
 
 
 RSpec.configure do |config|
